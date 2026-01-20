@@ -1,30 +1,31 @@
-# Nature Language Support for Neovim
+# nature.nvim
 
-LSP integration for the Nature programming language in Neovim 0.11+.
+> THIS IS AI VIBE CODING SLOP (claude sonnet 4.5 high thinking, specifically)
 
-## Features
+Neovim LSP integration for the [Nature programming language](https://github.com/Araozu/nature).
 
-- Full LSP integration via `nls` (Nature Language Server)
-- Automatic filetype detection for `.n` files
-- Root directory detection for project-aware editing
-- Configurable LSP settings
-- Mason integration ready
+## ✨ Features
 
-## Prerequisites
+- 🚀 Full LSP integration via `nls` (Nature Language Server)
+- 📝 Automatic filetype detection for `.n` files
+- 📁 Smart root directory detection for project-aware editing
+- ⚙️ Fully configurable LSP settings
+- 🔧 Mason integration ready
+- ⚡ Lazy loading support
+
+## 📋 Prerequisites
 
 - Neovim 0.11+
-- `nvim-lspconfig` plugin
-- Nature LSP binary at `~/bin/nature/bin/nls`
+- [nvim-lspconfig](https://github.com/neovim/nvim-lspconfig)
+- Nature LSP binary (`nls`) - Install from [Araozu/nature](https://github.com/Araozu/nature)
 
-## Installation
+## 📦 Installation
 
-### Using lazy.nvim
-
-Add this to your lazy.nvim plugin configuration:
+### Using [lazy.nvim](https://github.com/folke/lazy.nvim)
 
 ```lua
 {
-  dir = "~/programmation/neovim/nature",
+  "Araozu/nature.nvim",
   dependencies = {
     "neovim/nvim-lspconfig",
   },
@@ -42,11 +43,11 @@ Add this to your lazy.nvim plugin configuration:
 }
 ```
 
-### With nvim-cmp integration
+### With [nvim-cmp](https://github.com/hrsh7th/nvim-cmp) completion
 
 ```lua
 {
-  dir = "~/programmation/neovim/nature",
+  "Araozu/nature.nvim",
   dependencies = {
     "neovim/nvim-lspconfig",
     "hrsh7th/nvim-cmp",
@@ -87,11 +88,9 @@ Add this to your lazy.nvim plugin configuration:
 }
 ```
 
-### Mason Integration (Optional)
+### Using [packer.nvim](https://github.com/wbthomason/packer.nvim)
 
-If you want to manage the Nature LSP through Mason, create a custom Mason installer:
-
-1. Add this to your Mason setup:
+```luause [Mason](https://github.com/williamboman/mason.nvim) for LSP management:
 
 ```lua
 {
@@ -102,6 +101,27 @@ If you want to manage the Nature LSP through Mason, create a custom Mason instal
 },
 {
   "williamboman/mason-lspconfig.nvim",
+  dependencies = { "mason.nvim" },
+  config = function()
+    require("mason-lspconfig").setup({
+      ensure_installed = {},
+    })
+  end,
+},
+{
+  "Araozu/nature.nvim",
+  dependencies = {
+    "neovim/nvim-lspconfig",
+    "williamboman/mason-lspconfig.nvim",
+  },
+  ft = { "nature" },
+  config = function()
+    require("nature").setup()
+  end,
+}
+```
+
+> **Note**: Mason doesn't currently manage the Nature LSP binary. You'll need to install `nls` separately from the [Nature repository](https://github.com/Araozu/nature).williamboman/mason-lspconfig.nvim",
   dependencies = { "mason.nvim" },
   config = function()
     require("mason-lspconfig").setup({
@@ -275,3 +295,15 @@ nature/
 ## License
 
 This plugin is provided as-is for use with the Nature programming language.
+🤝 Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request.
+
+## 📄 License
+
+MIT License - see [LICENSE](LICENSE) for details.
+
+## 🔗 Links
+
+- [Nature Language](https://github.com/Araozu/nature) - The Nature programming language
+- [nvim-lspconfig](https://github.com/neovim/nvim-lspconfig) - Collection of configurations for Neovim LSP
