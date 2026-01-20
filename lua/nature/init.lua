@@ -6,7 +6,7 @@ local M = {}
 -- Default configuration
 M.config = {
   -- LSP binary path (can be overridden)
-  cmd = { vim.fn.expand("~/bin/nature/bin/nls") },
+  cmd = { "nls" },
   
   -- Filetypes to attach to
   filetypes = { "nature" },
